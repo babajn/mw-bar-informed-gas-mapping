@@ -5,7 +5,7 @@ type: software
 license: MIT
 version: 1.0.0
 repository-code: https://github.com/babajn/mw-bar-informed-gas-mapping
-# date-released: <<要決定: YYYY-MM-DD（リリース日に記入）>>
+date-released: 2026-12-18
 authors:
   - family-names: Baba
     given-names: Junichi

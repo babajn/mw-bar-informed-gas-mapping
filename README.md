@@ -48,8 +48,8 @@ gzip -dk data/COGAL_all_mom.fits.gz
 
 The axisymmetric KD error analysis and the BIKD model ensemble use the ASURA
 gas snapshot archives below. Download the archives and `SHA256SUMS` from the
-[Zenodo dataset (10.5281/zenodo.25318281)](https://doi.org/10.5281/zenodo.25318281)
-once the record is published. If the archives are unavailable, request the
+[simulation data release](https://github.com/babajn/mw-bar-informed-gas-mapping/releases/tag/simulation-data-v1.0.0).
+If the archives are unavailable, request the
 relevant exports from the paper's author and include the notebook name and a
 link to this repository.
 [Contact Junichi Baba](mailto:junichi.baba@sci.kagoshima-u.ac.jp)
@@ -67,6 +67,56 @@ larger and is stored as three parts of one gzip-compressed tar archive.
 In the BIKD file names, `<OMEGA>` is the pattern speed, one of `32.5`, `35.0`,
 `37.5`, `40.0` and `42.5` km/s/kpc, and `<ID>` is the
 snapshot, one of `0201`, `0221`, `0241`, `0261`, `0281` and `0301`.
+
+To download the three parts for the axisymmetric KD error analysis, run the
+following from the repository root.
+
+```sh
+(
+  set -e
+  mkdir -p data
+  cd data
+  base=https://github.com/babajn/mw-bar-informed-gas-mapping/releases/download/simulation-data-v1.0.0
+  for part in 00 01 02; do
+    curl --fail --location -O "$base/fig5-snapshot.tar.gz.part-$part"
+  done
+  curl --fail --location -O "$base/SHA256SUMS"
+)
+```
+
+To download all 30 BIKD snapshots, run the following.
+
+```sh
+(
+  set -e
+  mkdir -p data
+  cd data
+  base=https://github.com/babajn/mw-bar-informed-gas-mapping/releases/download/simulation-data-v1.0.0
+  for omega in 32.5 35.0 37.5 40.0 42.5; do
+    for id in 0201 0221 0241 0261 0281 0301; do
+      curl --fail --location -O "$base/fig8c-omega-$omega-id$id.tar.gz"
+    done
+  done
+  curl --fail --location -O "$base/SHA256SUMS"
+)
+```
+
+For a subset, edit the pattern-speed and snapshot ID lists in this example.
+
+```sh
+(
+  set -e
+  mkdir -p data
+  cd data
+  base=https://github.com/babajn/mw-bar-informed-gas-mapping/releases/download/simulation-data-v1.0.0
+  for omega in 37.5; do
+    for id in 0201 0241; do
+      curl --fail --location -O "$base/fig8c-omega-$omega-id$id.tar.gz"
+    done
+  done
+  curl --fail --location -O "$base/SHA256SUMS"
+)
+```
 
 Save the files and `SHA256SUMS` under `data/`. To check every file you
 downloaded before extracting, use the command for your system. The
