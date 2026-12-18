@@ -19,9 +19,9 @@
 | --- | --- | --- |
 | 観測された CO と回転曲線から、分子ガスの face-on 地図を作る | [Milky Way molecular gas map from CO kinematic distances](notebooks/observed_co_kd_map.ipynb) | 全銀河の CO キューブ(展開後 1.37 GB) |
 | シミュレーションの粒子の真の位置と比べて、距離の誤差を測る | [Kinematic-distance errors with an axisymmetric rotation curve](notebooks/axisymmetric_kd_distance_errors.ipynb) | 高分解能の ASURA ガススナップショット1つ(展開後 1.30 GB) |
-| 棒構造のモデルを組み合わせて、BIKD 地図と動径分布を作る | [Model-averaged bar-informed kinematic-distance map](notebooks/bikd_model_ensemble_map.ipynb) | 全銀河の CO キューブと ASURA ガススナップショット30個(展開後 合計 14.57 GB) |
+| 棒構造のモデルを組み合わせて、BIKD 地図と動径分布を作る | [Model-averaged bar-informed kinematic-distance map](notebooks/bikd_co_map.ipynb) | 全銀河の CO キューブと ASURA ガススナップショット30個(展開後 合計 14.57 GB) |
 | 原子水素の BIKD 地図を試験的に作る | [Milky Way atomic hydrogen map from bar-informed kinematic distances](notebooks/bikd_hi_map.ipynb) | LAB の `lab2.fit` キューブと、上と同じスナップショット30個 |
-| 分子水素と原子水素を、文献の動径分布と比べる | [Compare molecular and atomic hydrogen in the Milky Way](notebooks/compare_co_hi_bikd.ipynb) | CO と H I の BIKD ノートブックが保存した NPZ と JSON |
+| 分子水素と原子水素を、文献の動径分布と比べる | [Compare molecular and atomic hydrogen in the Milky Way](notebooks/bikd_compare_co_hi.ipynb) | CO と H I の BIKD ノートブックが保存した NPZ と JSON |
 
 2つの回転曲線の表は [rotation_curves/](rotation_curves/) に、GC20 ポテンシャルのファイルは [potentials/](potentials/) に入っています。[入力マニフェスト](inputs.sha256.json) には、各入力の想定パス・バイト数・SHA-256 ダイジェストが載っています。モデルとポテンシャルのソフトウェアを使う場合は、次を引用してください。
 [Baba (2025)](https://doi.org/10.3847/1538-4357/adf2a3) ·
@@ -349,7 +349,7 @@ H I の処理を使う場合は、BIKD 法について Baba (2026b) を、LAB �
 ## 分子水素と原子水素の比較
 
 **個々の BIKD ノートブックでの文献値の重ね描き**
-- [CO](notebooks/bikd_model_ensemble_map.ipynb) と [H I](notebooks/bikd_hi_map.ipynb) の BIKD ノートブックは、地図の PDF と PNG の動径分布パネルに、Nakanishi & Sofue (2016) の値を印と誤差棒で重ねて描きます。値は図から読み取ったものです。
+- [CO](notebooks/bikd_co_map.ipynb) と [H I](notebooks/bikd_hi_map.ipynb) の BIKD ノートブックは、地図の PDF と PNG の動径分布パネルに、Nakanishi & Sofue (2016) の値を印と誤差棒で重ねて描きます。値は図から読み取ったものです。
 - 文献値には、BIKD のパネルと単位をそろえるため、設定のヘリウム係数を掛けています。
 - [参照用 CSV](reference_profiles/nakanishi_sofue_2016.csv) で下端が空欄の点は、論文の図の表示範囲より下まで延びているもので、下向きの三角で描きます。
 
@@ -359,7 +359,7 @@ NPZ の結果が保存されていれば、ノートブックは運動学的距�
 
 **比較のノートブック**
 
-[比較のノートブック](notebooks/compare_co_hi_bikd.ipynb) は、CO の計算と、選んだ H I プリセットの計算が NPZ と JSON を保存してから開いてください。
+[比較のノートブック](notebooks/bikd_compare_co_hi.ipynb) は、CO の計算と、選んだ H I プリセットの計算が NPZ と JSON を保存してから開いてください。
 - **プリセット:** 比較の既定は `extended_height` です。元の H I の結果を使うには、両方のノートブックで `baseline` を選びます。
 - **描画:** 地図の描き方は、個々の BIKD の図と同じです(青の対数スケール、黒のガスの等高線、赤の破線の恒星の等高線、太陽を中心とした経度と距離のガイド)。恒星の等高線は、AGAMA とモデルのポテンシャルで描きます。AGAMA を別の環境に入れた場合は、ノートブックの `python_executable` を設定してください。
 - **質量の扱い:** 比較は水素の質量で行い、CO の結果からはヘリウムの寄与を除いています。

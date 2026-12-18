@@ -17,9 +17,9 @@ record of the configuration, input paths, and software versions.
 | --- | --- | --- |
 | Make a face-on molecular-gas map from observed CO and a rotation curve | [Milky Way molecular gas map from CO kinematic distances](notebooks/observed_co_kd_map.ipynb) | Full-Galaxy CO cube (1.37 GB after extraction) |
 | Measure distance errors against known particle positions in a simulation | [Kinematic-distance errors with an axisymmetric rotation curve](notebooks/axisymmetric_kd_distance_errors.ipynb) | One high-resolution ASURA gas snapshot (1.30 GB after extraction) |
-| Combine Galactic bar models into a BIKD map and radial profile | [Model-averaged bar-informed kinematic-distance map](notebooks/bikd_model_ensemble_map.ipynb) | Full-Galaxy CO cube and 30 ASURA gas snapshots (14.57 GB total after extraction) |
+| Combine Galactic bar models into a BIKD map and radial profile | [Model-averaged bar-informed kinematic-distance map](notebooks/bikd_co_map.ipynb) | Full-Galaxy CO cube and 30 ASURA gas snapshots (14.57 GB total after extraction) |
 | Make an exploratory atomic-hydrogen BIKD map | [Milky Way atomic hydrogen map from bar-informed kinematic distances](notebooks/bikd_hi_map.ipynb) | LAB `lab2.fit` cube and the same 30 ASURA gas snapshots |
-| Compare molecular and atomic hydrogen with published radial profiles | [Compare molecular and atomic hydrogen in the Milky Way](notebooks/compare_co_hi_bikd.ipynb) | Saved NPZ and JSON files from the CO and H I BIKD notebooks |
+| Compare molecular and atomic hydrogen with published radial profiles | [Compare molecular and atomic hydrogen in the Milky Way](notebooks/bikd_compare_co_hi.ipynb) | Saved NPZ and JSON files from the CO and H I BIKD notebooks |
 
 The repository includes both rotation-curve tables and the GC20 potential
 files in [rotation_curves/](rotation_curves/) and [potentials/](potentials/).
@@ -425,7 +425,7 @@ LAB data when using the H I workflow. [Baba (2026b)](https://doi.org/10.1093/pas
 
 ## Compare molecular and atomic hydrogen
 
-The individual [CO](notebooks/bikd_model_ensemble_map.ipynb) and
+The individual [CO](notebooks/bikd_co_map.ipynb) and
 [H I](notebooks/bikd_hi_map.ipynb) BIKD notebooks overlay digitized
 Nakanishi & Sofue (2016) markers and error bars in the radial panel of
 the map PDF and PNG. The literature values are scaled by the
@@ -439,7 +439,7 @@ without recomputing kinematic distances. For the command line, add
 `--ns16` to include the literature profile and `--plot-only` to redraw from
 the saved BIKD arrays.
 
-Open the [comparison notebook](notebooks/compare_co_hi_bikd.ipynb) once
+Open the [comparison notebook](notebooks/bikd_compare_co_hi.ipynb) once
 the CO reconstruction and the selected H I preset have saved their NPZ and
 JSON files. The comparison defaults to `extended_height`. For the original
 H I result, select `baseline` in both notebooks. The maps use the same
