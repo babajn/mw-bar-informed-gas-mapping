@@ -1,5 +1,7 @@
 # Milky Way kinematic-distance mapping
 
+English | [日本語](README.ja.md)
+
 The Jupyter and command-line workflows make a molecular-gas map from observed
 CO, measure kinematic-distance errors in a simulation, and reconstruct a
 bar-informed kinematic-distance (BIKD) map averaged over Galactic bar models.
@@ -475,8 +477,10 @@ A clean Linux copy ran the three paper-reproduction notebooks with Python 3.12 a
 CO map. The KD error analysis used 4,548,690 gas particles after the cuts and
 obtained $V_c(8.3\,\mathrm{kpc})=229.533\,\mathrm{km\,s^{-1}}$. The BIKD
 ensemble completed all 150 models from an empty cache and returned finite means
-in all 50 radial bins. The 31 snapshots extracted from the six data archives
+in all 50 radial bins. The 31 snapshots extracted from the data archives
 and the FITS cube downloaded from the survey matched the input manifest.
+The released split archives, with one snapshot per BIKD file and the KD
+error snapshot in three parts, also extracted to files matching the manifest.
 Both H I height presets and both wider-latitude variants completed all
 150 models from empty caches, with finite means in all 50 radial bins.
 Two radial footprint samples reduced the uncovered fraction inside 12 kpc
