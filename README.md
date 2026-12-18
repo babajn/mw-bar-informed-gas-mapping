@@ -17,7 +17,7 @@ record of the configuration, input paths, and software versions.
 | --- | --- | --- |
 | Make a face-on molecular-gas map from observed CO and a rotation curve | [Milky Way molecular gas map from CO kinematic distances](notebooks/observed_co_kd_map.ipynb) | Full-Galaxy CO cube (1.37 GB after extraction) |
 | Measure distance errors against known particle positions in a simulation, on the face-on map and in longitude–velocity space | [Axisymmetric kinematic-distance errors in the Galactic plane and longitude–velocity space](notebooks/axisymmetric_kd_distance_errors_lv.ipynb) | One high-resolution ASURA gas snapshot (1.30 GB after extraction) |
-| Combine Galactic bar models into a BIKD map and radial profile | [Model-averaged bar-informed kinematic-distance map](notebooks/bikd_co_map.ipynb) | Full-Galaxy CO cube and 30 ASURA gas snapshots (14.57 GB total after extraction) |
+| Make a CO BIKD map and radial profile and compare the map with maser-parallax spiral-arm loci | [Model-averaged bar-informed kinematic-distance map](notebooks/bikd_co_map.ipynb) | Full-Galaxy CO cube and 30 ASURA gas snapshots (14.57 GB total after extraction) |
 | Make an exploratory atomic-hydrogen BIKD map | [Milky Way atomic hydrogen map from bar-informed kinematic distances](notebooks/bikd_hi_map.ipynb) | LAB `lab2.fit` cube and the same 30 ASURA gas snapshots |
 | Compare molecular and atomic hydrogen with published radial profiles | [Compare molecular and atomic hydrogen in the Milky Way](notebooks/bikd_compare_co_hi.ipynb) | Saved NPZ and JSON files from the CO and H I BIKD notebooks |
 
@@ -311,6 +311,7 @@ notebook, follow these steps.
 | Axisymmetric KD distance errors | `axisymmetric_kd_distance_errors_lv/axisymmetric_kd_distance_errors` |
 | Axisymmetric KD errors in longitude–velocity space | `axisymmetric_kd_distance_errors_lv/axisymmetric_kd_distance_errors_lv` (NPZ) and `axisymmetric_kd_distance_errors_lv/kd_errors_3d` (HTML) |
 | BIKD model ensemble map | `bikd_model_ensemble_map` |
+| CO BIKD map with Reid et al. (2019) spiral-arm loci (notebook default) | `bikd_model_ensemble_map_reid2019` (PDF and PNG) |
 | H I BIKD map, extended height (notebook default) | `hi_cut_sensitivity/wide_height/bikd_hi_map` |
 | H I BIKD map, baseline | `bikd_hi_map` |
 
@@ -504,6 +505,13 @@ With saved NPZ results, the notebooks can redraw the map and radial panel
 without recomputing kinematic distances. For the command line, add
 `--ns16` to include the literature profile and `--plot-only` to redraw from
 the saved BIKD arrays.
+
+The CO notebook overlays the six HMSFR maser-parallax spiral segments from
+[Reid et al. (2019), Table 2](https://doi.org/10.3847/1538-4357/ab4a11) used in
+Baba (2026b), Fig. 9(a). The curves use the tabulated radii and the azimuth
+ranges of the parallax data. Set `show_reid2019_loci = False` to hide them.
+To redraw the notebook figure from saved arrays at the command line, run
+`python -m mw_kd fig8c --plot-only --ns16 --reid2019-loci`.
 
 Open the [comparison notebook](notebooks/bikd_compare_co_hi.ipynb) once
 the CO reconstruction and the selected H I preset have saved their NPZ and
@@ -767,4 +775,5 @@ unavailable for a direct comparison with the final published result.
 | Observed CO KD map | [Baba (2026a), panels 1(b) and 1(c)](https://doi.org/10.1093/pasj/psag021) |
 | Axisymmetric KD distance errors | [Baba (2026a), figure 5](https://doi.org/10.1093/pasj/psag021) |
 | BIKD model ensemble map | [Baba (2026b), panel 8(c)](https://doi.org/10.1093/pasj/psag045) |
+| HMSFR maser-parallax spiral-arm overlay | [Baba (2026b), panel 9(a)](https://doi.org/10.1093/pasj/psag045) · [Reid et al. (2019), Table 2](https://doi.org/10.3847/1538-4357/ab4a11) |
 | Sofue-curve simulation comparison in the archived notebook | [Baba (2026a), figure 9](https://doi.org/10.1093/pasj/psag021) |

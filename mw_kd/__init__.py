@@ -8,9 +8,11 @@ _OUTPUT_BASENAMES = {
 }
 
 
-def output_basename(figure, rotation_curve=None):
-    """Return the filename without its extension for a calculation."""
+def output_basename(figure, rotation_curve=None, *, reid2019_loci=False):
+    """Return the output filename stem for a calculation or plot."""
     basename = _OUTPUT_BASENAMES[figure]
     if rotation_curve is not None:
         basename = f"{basename}_{rotation_curve}"
+    if reid2019_loci:
+        basename = f"{basename}_reid2019"
     return basename

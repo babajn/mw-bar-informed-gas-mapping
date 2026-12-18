@@ -19,7 +19,7 @@
 | --- | --- | --- |
 | 観測された CO と回転曲線から、分子ガスの face-on マップを作る | [Milky Way molecular gas map from CO kinematic distances](notebooks/observed_co_kd_map.ipynb) | 全銀河の CO キューブ(展開後 1.37 GB) |
 | シミュレーションの粒子の真の位置と比べて、距離の誤差を測る(face-on マップと経度–速度空間) | [Axisymmetric kinematic-distance errors in the Galactic plane and longitude–velocity space](notebooks/axisymmetric_kd_distance_errors_lv.ipynb) | 高分解能の ASURA ガススナップショット1つ(展開後 1.30 GB) |
-| 棒構造のモデルを組み合わせて、BIKD マップと動径分布を作る | [Model-averaged bar-informed kinematic-distance map](notebooks/bikd_co_map.ipynb) | 全銀河の CO キューブと ASURA ガススナップショット30個(展開後 合計 14.57 GB) |
+| CO の BIKD マップと動径分布を作り、マップをメーザー視差による渦状腕と比較する | [Model-averaged bar-informed kinematic-distance map](notebooks/bikd_co_map.ipynb) | 全銀河の CO キューブと ASURA ガススナップショット30個(展開後 合計 14.57 GB) |
 | 原子水素の BIKD マップを試験的に作る | [Milky Way atomic hydrogen map from bar-informed kinematic distances](notebooks/bikd_hi_map.ipynb) | LAB の `lab2.fit` キューブと、上と同じスナップショット30個 |
 | 分子水素と原子水素を、文献の動径分布と比べる | [Compare molecular and atomic hydrogen in the Milky Way](notebooks/bikd_compare_co_hi.ipynb) | CO と H I の BIKD ノートブックが保存した NPZ と JSON |
 
@@ -270,6 +270,7 @@ python -m jupyterlab
 | 軸対称 KD の距離誤差 | `axisymmetric_kd_distance_errors_lv/axisymmetric_kd_distance_errors` |
 | 経度–速度空間での軸対称 KD の誤差 | `axisymmetric_kd_distance_errors_lv/axisymmetric_kd_distance_errors_lv`(NPZ)と `axisymmetric_kd_distance_errors_lv/kd_errors_3d`(HTML) |
 | BIKD アンサンブルマップ | `bikd_model_ensemble_map` |
+| Reid et al. (2019) の渦状腕を重ねた CO BIKD マップ(ノートブックの既定) | `bikd_model_ensemble_map_reid2019`(PDF と PNG) |
 | H I BIKD マップ、高さ範囲を広げた版(ノートブックの既定) | `hi_cut_sensitivity/wide_height/bikd_hi_map` |
 | H I BIKD マップ、基準の版 | `bikd_hi_map` |
 
@@ -412,6 +413,8 @@ H I の処理を使う場合は、BIKD 法について Baba (2026b) を、LAB �
 [Nakanishi & Sofue (2016) の動径分布の図](https://www.ioa.s.u-tokyo.ac.jp/~sofue/news/2016-pasj-MW3D-III-nakanishi.pdf#page=8)
 
 NPZ の結果が保存されていれば、ノートブックは運動学的距離を計算し直さずにマップと動径分布のパネルを描き直せます。コマンドラインでは、文献の動径分布を加えるには `--ns16` を、保存済みの BIKD の配列から描き直すには `--plot-only` を付けます。
+
+CO のノートブックでは、Baba (2026b) の図9(a)で使った [Reid et al. (2019) の表2](https://doi.org/10.3847/1538-4357/ab4a11) の HMSFR メーザー視差に基づく6本の渦状腕を重ねます。曲線には表の銀河中心からの距離と、視差データの方位角範囲を使います。非表示にするには `show_reid2019_loci = False` にします。保存済みの配列から同じ図をコマンドラインで描き直すには、`python -m mw_kd fig8c --plot-only --ns16 --reid2019-loci` を実行してください。
 
 **比較のノートブック**
 
@@ -591,4 +594,5 @@ BIKD アンサンブル全体ではスナップショット30個を使い、ワ�
 | 観測 CO の KD マップ | [Baba (2026a), 図 1(b), 1(c)](https://doi.org/10.1093/pasj/psag021) |
 | 軸対称 KD の距離誤差 | [Baba (2026a), 図 5](https://doi.org/10.1093/pasj/psag021) |
 | BIKD アンサンブルマップ | [Baba (2026b), 図 8(c)](https://doi.org/10.1093/pasj/psag045) |
+| HMSFR メーザー視差による渦状腕の重ね描き | [Baba (2026b), 図 9(a)](https://doi.org/10.1093/pasj/psag045) · [Reid et al. (2019), 表2](https://doi.org/10.3847/1538-4357/ab4a11) |
 | 記録用ノートブックにある、Sofue の回転曲線でのシミュレーションとの比較 | [Baba (2026a), 図 9](https://doi.org/10.1093/pasj/psag021) |

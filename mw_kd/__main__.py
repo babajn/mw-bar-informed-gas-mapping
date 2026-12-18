@@ -159,6 +159,8 @@ def main():
     parser.add_argument("--verify-inputs", action="store_true", help="check SHA-256 and exit without computing")
     parser.add_argument("--ns16", action="store_true",
                         help="overlay the published Nakanishi & Sofue (2016) profile on a BIKD figure")
+    parser.add_argument("--reid2019-loci", action="store_true",
+                        help="save a CO BIKD figure with the Reid et al. (2019) maser-parallax spiral loci")
     parser.add_argument("--plot-only", action="store_true",
                         help="redraw a BIKD figure from its saved numerical output")
     parser.add_argument("--clear-cache", action="store_true",
@@ -169,6 +171,8 @@ def main():
         parser.error("--clear-cache requires a BIKD calculation without --verify-inputs or --plot-only")
     if (args.ns16 or args.plot_only) and not is_bikd:
         parser.error("--ns16 and --plot-only apply to BIKD maps")
+    if args.reid2019_loci and args.figure != "fig8c":
+        parser.error("--reid2019-loci applies to the CO BIKD map (fig8c)")
     if args.plot_only and args.verify_inputs:
         parser.error("--plot-only and --verify-inputs are mutually exclusive")
     config_name = "bikd_hi" if args.figure == "bikd-hi" else args.figure
@@ -209,6 +213,8 @@ def main():
             verify(paths, args.snapshot_root)
             return
         run(args, paths, config, reference_path)
+        if args.reid2019_loci:
+            plot_saved_bikd(args, config, reference_path)
     except (OSError, ValueError, RuntimeError) as exc:
         parser.exit(1, f"{parser.prog}: {exc}\n")
 
@@ -217,14 +223,16 @@ def plot_saved_bikd(args, config, reference_path):
     from . import figures
 
     stem = args.output / output_basename(args.figure)
+    plot_stem = args.output / output_basename(args.figure, reid2019_loci=args.reid2019_loci)
     record = stem.with_suffix(".json")
     with lock_bikd_outputs(args.output / ".cache"):
         if record.is_file():
             config = json.loads(record.read_text(encoding="utf-8"))["config"]
         potential = args.potential_dir / config["barred_potential"]
         with np.load(stem.with_suffix(".npz"), allow_pickle=False) as result:
-            figures.fig8c(result, config, potential, stem, reference_path)
-    print(f"Redrew {stem} (PDF and PNG) from its saved arrays.", flush=True)
+            figures.fig8c(result, config, potential, plot_stem, reference_path,
+                          reid2019_loci=args.reid2019_loci)
+    print(f"Redrew {plot_stem} (PDF and PNG) from its saved arrays.", flush=True)
 
 
 def run(args, paths, config, reference_path=None):

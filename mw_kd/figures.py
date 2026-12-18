@@ -10,7 +10,8 @@ from scipy.ndimage import gaussian_filter
 
 from .bikd_plot import (
     MAP_COLORMAP, MAP_DENSITY_LIMITS, MAP_UNOBSERVED_COLOR, plot_gas_contours,
-    plot_ns16_profile, plot_stellar_contours, sightline_grid, smooth_gas_map, stellar_projection,
+    plot_ns16_profile, plot_reid2019_loci, plot_stellar_contours, sightline_grid, smooth_gas_map,
+    stellar_projection,
 )
 from .inputs import load_potential
 
@@ -116,7 +117,7 @@ def fig5(data, config, output_stem):
     save(fig, output_stem)
 
 
-def fig8c(data, config, potential_path, output_stem, reference_path=None):
+def fig8c(data, config, potential_path, output_stem, reference_path=None, *, reid2019_loci=False):
     fig, (ax, profile_ax) = plt.subplots(
         2, 1, figsize=(6.4, 7.4), gridspec_kw={"height_ratios": (3.4, 1.35)}, layout="constrained"
     )
@@ -143,6 +144,10 @@ def fig8c(data, config, potential_path, output_stem, reference_path=None):
     species = r"H\,I" if tracer_hi else r"H_2"
     title = ("Exploratory H I BIKD · Unpublished and unvalidated" if tracer_hi
              else r"(c) $\Omega_{\rm b}$ and $\phi_{\rm bar}$ marginalized")
+    if reid2019_loci:
+        title = "CO BIKD with HMSFR spiral-arm loci"
+        plot_reid2019_loci(ax)
+        ax.legend(title="Reid et al. (2019)", loc="upper right", fontsize=7, title_fontsize=8)
     ax.set_title(title, loc="left")
     if tracer_hi:
         ax.legend(handles=[Patch(facecolor=MAP_UNOBSERVED_COLOR, edgecolor="0.5",

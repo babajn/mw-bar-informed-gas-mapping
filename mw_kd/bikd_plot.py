@@ -1,3 +1,4 @@
+from matplotlib import patheffects
 import numpy as np
 from scipy.ndimage import gaussian_filter
 
@@ -7,6 +8,32 @@ from .inputs import load_potential
 MAP_COLORMAP = "Blues"
 MAP_DENSITY_LIMITS = (0.1, 100)
 MAP_UNOBSERVED_COLOR = "0.86"
+
+# Reid et al. (2019), Table 2 (doi:10.3847/1538-4357/ab4a11), restricted to the
+# six segments in Baba (2026b), Fig. 9(a). Columns are name, measured azimuth
+# range, kink azimuth, kink radius, pitch angles on either side, and colour.
+REID2019_LOCI = (
+    ("3-kpc(N)", (15, 18), 15, 3.52, -4.2, -4.2, "yellow"),
+    ("Norma", (5, 54), 18, 4.46, -1.0, 19.5, "red"),
+    ("Sct–Cen", (0, 104), 23, 4.91, 14.1, 12.1, "blue"),
+    ("Sgr–Car", (2, 97), 24, 6.04, 17.1, 1.0, "magenta"),
+    ("Local", (-8, 34), 9, 8.26, 11.4, 11.4, "cyan"),
+    ("Perseus", (-23, 115), 40, 8.87, 10.3, 8.7, "white"),
+)
+
+
+def plot_reid2019_loci(ax):
+    """Draw the parallax-constrained spiral loci in Baba's Galactocentric frame."""
+    outline = [patheffects.Stroke(linewidth=2.8, foreground="0.15"), patheffects.Normal()]
+    for name, beta_range, beta_kink, radius_kink, pitch_before, pitch_after, color in REID2019_LOCI:
+        beta_deg = np.linspace(*beta_range, 400)
+        beta = np.deg2rad(beta_deg)
+        pitch = np.deg2rad(np.where(beta_deg <= beta_kink, pitch_before, pitch_after))
+        radius = radius_kink * np.exp(-(beta - np.deg2rad(beta_kink)) * np.tan(pitch))
+        # Zero azimuth points toward the Sun on the negative Y axis. Keep the
+        # tabulated Galactocentric radii, as in Fig. 9(a).
+        ax.plot(-radius * np.sin(beta), -radius * np.cos(beta), color=color,
+                linewidth=1.6, label=name, zorder=6, path_effects=outline)
 
 
 def sightline_grid(ax, r0, alpha, linewidth=0.5):
