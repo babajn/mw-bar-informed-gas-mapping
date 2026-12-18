@@ -16,7 +16,7 @@ record of the configuration, input paths, and software versions.
 | What you want to do | Notebook | Inputs to obtain separately |
 | --- | --- | --- |
 | Make a face-on molecular-gas map from observed CO and a rotation curve | [Milky Way molecular gas map from CO kinematic distances](notebooks/observed_co_kd_map.ipynb) | Full-Galaxy CO cube (1.37 GB after extraction) |
-| Measure distance errors against known particle positions in a simulation | [Kinematic-distance errors with an axisymmetric rotation curve](notebooks/axisymmetric_kd_distance_errors.ipynb) | One high-resolution ASURA gas snapshot (1.30 GB after extraction) |
+| Measure distance errors against known particle positions in a simulation, on the face-on map and in longitude–velocity space | [Axisymmetric kinematic-distance errors in the Galactic plane and longitude–velocity space](notebooks/axisymmetric_kd_distance_errors_lv.ipynb) | One high-resolution ASURA gas snapshot (1.30 GB after extraction) |
 | Combine Galactic bar models into a BIKD map and radial profile | [Model-averaged bar-informed kinematic-distance map](notebooks/bikd_co_map.ipynb) | Full-Galaxy CO cube and 30 ASURA gas snapshots (14.57 GB total after extraction) |
 | Make an exploratory atomic-hydrogen BIKD map | [Milky Way atomic hydrogen map from bar-informed kinematic distances](notebooks/bikd_hi_map.ipynb) | LAB `lab2.fit` cube and the same 30 ASURA gas snapshots |
 | Compare molecular and atomic hydrogen with published radial profiles | [Compare molecular and atomic hydrogen in the Milky Way](notebooks/bikd_compare_co_hi.ipynb) | Saved NPZ and JSON files from the CO and H I BIKD notebooks |
@@ -28,6 +28,67 @@ and SHA-256 digests for each input. Cite the model and potential software
 when using them.
 [Baba (2025)](https://doi.org/10.3847/1538-4357/adf2a3) and
 [AGAMA](https://doi.org/10.1093/mnras/sty2672).
+
+### Distance distributions for a source
+
+Use Galactic longitude in degrees and radial velocity in the LSR frame in km/s.
+Run these commands from the repository root with the project Python environment.
+
+```sh
+# Error distribution for a distance adopted in an observational catalogue.
+python -m mw_kd.distance_query kd --l-deg -27 --v-lsr-kms -77.5 \
+  --d-kd-kpc 9.85 --output outputs/source_kd.json
+
+# Use the far solution of the calibration rotation curve at a measured latitude.
+python -m mw_kd.distance_query kd --l-deg -27 --b-deg 0.5 --v-lsr-kms -77.5 \
+  --branch far --output outputs/source_kd_far.json
+
+# Distance posterior using the CO or H I notebook's model settings.
+python -m mw_kd.distance_query bikd --tracer co --l-deg 12 --v-lsr-kms 85 \
+  --snapshot-root data/snapshots --workers 4 --output outputs/source_bikd_co.json
+python -m mw_kd.distance_query bikd --tracer hi --l-deg 12 --v-lsr-kms 85 \
+  --snapshot-root data/snapshots --workers 4 --output outputs/source_bikd_hi.json
+```
+
+**KD errors.** The [reference lookup](reference_distributions/fig5_kd_lookup.npz)
+stores the SPH-mass distribution of true distance in $1^\circ \times 5$ km/s
+longitude–velocity bins from the Baba (2026a) Fig. 5 simulation. It uses
+$|b|<1^\circ$ and the original gas cuts, including $|z|<0.1$ kpc. The calibrated
+footprint is $-60.5^\circ\leq\ell<60.5^\circ$ and $-350\leq v_{\rm LSR}<350$ km/s.
+By default a bin must contain at least 30 particles. The bundled lookup includes
+the rotation curve and can be queried with the standard Python dependencies.
+Use `--lookup` with an NPZ from the [longitude–velocity notebook](notebooks/axisymmetric_kd_distance_errors_lv.ipynb)
+to query a different run.
+
+For an adopted $d_{\rm KD}$, the JSON gives aligned true-distance intervals,
+signed error intervals $d_{\rm KD}-d_{\rm true}$ in kpc, fractional error
+intervals $(d_{\rm KD}-d_{\rm true})/d_{\rm true}$, and their probability
+masses. The masses sum to one. The 16th, 50th and 84th percentiles assume
+uniform true distance within each histogram interval before transformation.
+`null` at an upper fractional-error edge denotes an unbounded interval.
+Choose a catalogue distance or a circular branch explicitly. The branch option
+requires two distinct circular solutions and uses $b=0^\circ$ when latitude is
+omitted. Both branch choices transform the same latitude-marginal true-distance
+distribution. The probabilities describe the selected simulated gas mass.
+
+**BIKD distances.** The two BIKD notebooks include a point-query section using
+their respective model settings. The query uses the 30 Fig. 8(c) simulation
+snapshots and averages the 150 normalized model posteriors with equal weights.
+It needs only the simulations and source coordinates. If latitude is omitted,
+the query evaluates the midplane. A supplied $|b|<1^\circ$ projects the same
+planar velocity field along the measured sightline. The output contains
+`distance_kpc`, `distance_edges_kpc`, and `probability_per_bin`. Divide by the
+bin widths for a density in kpc$^{-1}$. `fallback_model_fraction` reports the
+share of models using circular fallback along the entire sightline, and
+`fallback_probability` is the posterior mass assigned to fallback distances.
+`model_parameters` lists the bar pattern speed (km/s/kpc), bar angle (degrees),
+and snapshot time (Myr) for each model. The command uses the corresponding
+notebook's default preset. Use `--config` to select a different preset. [CO notebook](notebooks/bikd_co_map.ipynb) · [H I notebook](notebooks/bikd_hi_map.ipynb)
+
+For catalogue work, `mw_kd.kd_error_query.KDErrorLookup(path).query(...)`
+reuses a loaded KD lookup. `mw_kd.bikd_distance_query.query(...)` accepts
+broadcastable longitude, LSR velocity and latitude arrays and appends the
+distance axis to the resulting probability array.
 
 ## 2. Get and place the inputs
 
@@ -205,7 +266,9 @@ The original checked run used AGAMA commit
 `f302756b8af2b763db58e278e30478517dc8eea3` with GSL 2.8, Python
 3.12.11, NumPy 2.0.2, SciPy 1.18.1, Astropy 8.0.2, and Matplotlib 3.10.6.
 Those numerical package versions are pinned in
-[requirements-lock.txt](requirements-lock.txt).
+[requirements-lock.txt](requirements-lock.txt). The interactive 3D KD error
+figure uses Plotly, which `requirements.txt` installs. The checked run used
+Plotly 7.2.0.
 
 ## 4. Check the inputs and run in Jupyter
 
@@ -243,7 +306,8 @@ notebook, follow these steps.
 | Notebook | Output filename without extension |
 | --- | --- |
 | Observed CO KD map | `observed_co_kd_map_sofue2017` or `observed_co_kd_map_baba2025` |
-| Axisymmetric KD distance errors | `axisymmetric_kd_distance_errors` |
+| Axisymmetric KD distance errors | `axisymmetric_kd_distance_errors_lv/axisymmetric_kd_distance_errors` |
+| Axisymmetric KD errors in longitude–velocity space | `axisymmetric_kd_distance_errors_lv/axisymmetric_kd_distance_errors_lv` (NPZ) and `axisymmetric_kd_distance_errors_lv/kd_errors_3d` (HTML) |
 | BIKD model ensemble map | `bikd_model_ensemble_map` |
 | H I BIKD map, extended height (notebook default) | `hi_cut_sensitivity/wide_height/bikd_hi_map` |
 | H I BIKD map, baseline | `bikd_hi_map` |
@@ -488,6 +552,15 @@ from 3.86% to 0.0039%. The original LAB file, potential, and 30 snapshots
 matched the input manifest. The CO–H I comparison notebook ran with both
 H I presets.
 
+The longitude–velocity KD notebook ran from start to finish with
+`run_reconstruction = True`. Of the 4,548,690 gas particles after the Fig. 5 cuts,
+3,259,029 lie within $|b|<1^\circ$ and the longitude–velocity footprint.
+The whole notebook took 4 min 19 s with three workers and a maximum
+resident set size of 1.7 GiB, and its arrays matched the bundled lookup.
+The point queries in the README returned probability masses summing to
+one. The CO BIKD query at $\ell=12^\circ$, $v_{\rm LSR}=85$ km/s used all
+150 models and took 20 s with six workers.
+
 The paper-text configuration completed the one-snapshot check at
 `Omega = 37.5`, `t = 300 Myr`, and five bar angles from an empty cache.
 At $R=3.96\,\mathrm{kpc}$, its radial mean was 6.82 solar masses per square
@@ -621,6 +694,23 @@ colors in both error panels and inverted their color scales. The approximate
 mean absolute differences for 7 and 1 km/s were 0.33 and 0.10 kpc in panel
 (b) and 4.02 and 1.02 percentage points in panel (c). These estimates use
 the clipped display ranges of the PDF panels.
+
+The [longitude–velocity notebook](notebooks/axisymmetric_kd_distance_errors_lv.ipynb)
+reuses the same snapshot, gas cuts, rotation curve and KD inversion. It
+first draws the circular line-of-sight velocity, the signed KD sensitivity
+$(\partial V_{\rm LSR}^{\rm circ}/\partial d)^{-1}$, and the mass-weighted
+non-circular line-of-sight velocity in the Galactic plane, following Baba
+(2026a, Fig. 2, Section 2.3, Fig. 4c and eq. 10). It then keeps particles
+with $|b|<1^\circ$, bins them by longitude and simulated LSR velocity in
+$1^\circ\times5$ km/s cells over $-60.5^\circ\leq\ell<60.5^\circ$ and
+$-350\leq v_{\rm LSR}<350$ km/s, and stores mass-weighted error statistics
+and the true-distance histogram of each cell. Separate arrays give the
+errors when the near or far circular solution is adopted, and when only
+one circular solution exists. These maps and histograms are new analyses
+that are not shown in Baba (2026a). The arrays read by `mw_kd.distance_query kd`
+in the bundled [reference lookup](reference_distributions/fig5_kd_lookup.npz)
+are identical to those in the notebook's NPZ from the checked run, which
+records the snapshot path relative to the snapshot root.
 
 ### BIKD model ensemble map
 

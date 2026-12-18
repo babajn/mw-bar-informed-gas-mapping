@@ -12,3 +12,4 @@ data/
 !rotation_curves/mw_circular_speed_JB.dat
 *.npy
 *.npz
+!reference_distributions/fig5_kd_lookup.npz

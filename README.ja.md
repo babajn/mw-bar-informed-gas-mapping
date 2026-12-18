@@ -18,7 +18,7 @@
 | やりたいこと | ノートブック | 別途入手が必要な入力 |
 | --- | --- | --- |
 | 観測された CO と回転曲線から、分子ガスの face-on マップを作る | [Milky Way molecular gas map from CO kinematic distances](notebooks/observed_co_kd_map.ipynb) | 全銀河の CO キューブ(展開後 1.37 GB) |
-| シミュレーションの粒子の真の位置と比べて、距離の誤差を測る | [Kinematic-distance errors with an axisymmetric rotation curve](notebooks/axisymmetric_kd_distance_errors.ipynb) | 高分解能の ASURA ガススナップショット1つ(展開後 1.30 GB) |
+| シミュレーションの粒子の真の位置と比べて、距離の誤差を測る(face-on マップと経度–速度空間) | [Axisymmetric kinematic-distance errors in the Galactic plane and longitude–velocity space](notebooks/axisymmetric_kd_distance_errors_lv.ipynb) | 高分解能の ASURA ガススナップショット1つ(展開後 1.30 GB) |
 | 棒構造のモデルを組み合わせて、BIKD マップと動径分布を作る | [Model-averaged bar-informed kinematic-distance map](notebooks/bikd_co_map.ipynb) | 全銀河の CO キューブと ASURA ガススナップショット30個(展開後 合計 14.57 GB) |
 | 原子水素の BIKD マップを試験的に作る | [Milky Way atomic hydrogen map from bar-informed kinematic distances](notebooks/bikd_hi_map.ipynb) | LAB の `lab2.fit` キューブと、上と同じスナップショット30個 |
 | 分子水素と原子水素を、文献の動径分布と比べる | [Compare molecular and atomic hydrogen in the Milky Way](notebooks/bikd_compare_co_hi.ipynb) | CO と H I の BIKD ノートブックが保存した NPZ と JSON |
@@ -26,6 +26,61 @@
 2つの回転曲線の表は [rotation_curves/](rotation_curves/) に、GC20 ポテンシャルのファイルは [potentials/](potentials/) に入っています。[入力マニフェスト](inputs.sha256.json) には、各入力の想定パス・バイト数・SHA-256 ダイジェストが載っています。モデルとポテンシャルのソフトウェアを使う場合は、次を引用してください。
 [Baba (2025)](https://doi.org/10.3847/1538-4357/adf2a3) ·
 [AGAMA](https://doi.org/10.1093/mnras/sty2672)
+
+### 観測天体の距離と誤差の分布を求める
+
+銀経は度で、視線速度は LSR 基準の km/s で指定します。コマンドは、リポジトリのルートで、このプロジェクトの Python 環境を使って実行します。
+
+```sh
+# Error distribution for a distance adopted in an observational catalogue.
+python -m mw_kd.distance_query kd --l-deg -27 --v-lsr-kms -77.5 \
+  --d-kd-kpc 9.85 --output outputs/source_kd.json
+
+# Use the far solution of the calibration rotation curve at a measured latitude.
+python -m mw_kd.distance_query kd --l-deg -27 --b-deg 0.5 --v-lsr-kms -77.5 \
+  --branch far --output outputs/source_kd_far.json
+
+# Distance posterior using the CO or H I notebook's model settings.
+python -m mw_kd.distance_query bikd --tracer co --l-deg 12 --v-lsr-kms 85 \
+  --snapshot-root data/snapshots --workers 4 --output outputs/source_bikd_co.json
+python -m mw_kd.distance_query bikd --tracer hi --l-deg 12 --v-lsr-kms 85 \
+  --snapshot-root data/snapshots --workers 4 --output outputs/source_bikd_hi.json
+```
+
+**KD の誤差**
+- **参照データ:** [同梱の参照データ](reference_distributions/fig5_kd_lookup.npz) には、Baba (2026a) Fig. 5 のシミュレーションから求めた、真の距離の分布が入っています。経度と速度を $1^\circ \times 5$ km/s のビンに分け、ビンごとに SPH 粒子の質量で数えたものです。
+- **選んだガス:** $|b|<1^\circ$ と、元のガスの選択条件($|z|<0.1$ kpc を含む)を使っています。
+- **範囲:** $-60.5^\circ\leq\ell<60.5^\circ$、$-350\leq v_{\rm LSR}<350$ km/s です。既定では、粒子が30個以上あるビンだけを使います。
+- **回転曲線:** 参照データに含まれているので、標準の Python の依存パッケージだけで問い合わせられます(AGAMA は不要です)。
+- **別の計算の参照データ:** [経度–速度のノートブック](notebooks/axisymmetric_kd_distance_errors_lv.ipynb) が出力する NPZ を `--lookup` で指定すると、その計算を使って問い合わせられます。
+
+**KD の誤差の出力(JSON)**
+- **区間ごとの値:** 採用した $d_{\rm KD}$ について、真の距離の区間と、それに対応する次の区間、各区間の確率(合計は1)が入ります。
+  - 符号付きの誤差 $d_{\rm KD}-d_{\rm true}$(kpc)
+  - 相対誤差 $(d_{\rm KD}-d_{\rm true})/d_{\rm true}$
+- **パーセンタイル:** 16、50、84パーセンタイルは、各区間の中で真の距離が一様だとして計算し、そのあと誤差に変換します。
+- **`null`:** 相対誤差の区間の上端が `null` のときは、上限がないことを表します。
+- **距離の指定:** カタログの距離(`--d-kd-kpc`)か、円運動の解(`--branch near` または `--branch far`)のどちらかを明示してください。
+  - `--branch` は、円運動の解が2つある場合にだけ使えます。銀緯を省略すると $b=0^\circ$ で解を計算します。
+  - 近い解と遠い解のどちらを選んでも、同じ銀緯範囲で集計した同じ真の距離の分布を変換します。
+- **確率の意味:** 確率は、選んだシミュレーションのガスの質量の割合です。
+
+**BIKD の距離**
+- **問い合わせの節:** BIKD の2つのノートブックには、それぞれのモデル設定で、1点の距離を問い合わせる節があります。
+- **使うモデル:** Fig. 8(c) の30個のシミュレーションスナップショットを使い、150モデルの正規化した事後分布を等しい重みで平均します。必要なのはシミュレーションと、天体の座標・速度だけです(観測キューブは不要です)。
+- **銀緯:** 省略すると銀河面上で評価します。$|b|<1^\circ$ の銀緯を与えると、同じ平面の速度場を、その視線方向に射影します。
+- **出力:** `distance_kpc`、`distance_edges_kpc`、`probability_per_bin` が入ります。ビンの幅で割ると、kpc$^{-1}$ 単位の確率密度になります。
+- **円運動への切り替えの記録:**
+  - `fallback_model_fraction` は、視線全体で円運動に切り替えたモデルの割合です。
+  - `fallback_probability` は、円運動で評価した距離に割り当てられた事後確率です。
+- **モデルの記録:** `model_parameters` には、各モデルの棒のパターン速度(km/s/kpc)、棒の角度(度)、スナップショットの時刻(Myr)が入ります。
+- **設定:** コマンドは、対応するノートブックの既定のプリセットを使います。別のプリセットは `--config` で指定します。
+
+[CO のノートブック](notebooks/bikd_co_map.ipynb) · [H I のノートブック](notebooks/bikd_hi_map.ipynb)
+
+**カタログをまとめて処理する場合**
+- `mw_kd.kd_error_query.KDErrorLookup(path).query(...)` は、一度読み込んだ KD の参照データを使い回します。
+- `mw_kd.bikd_distance_query.query(...)` には、経度、LSR 速度、銀緯を(ブロードキャストできる)配列で渡せます。結果の確率の配列は、最後の軸が距離になります。
 
 ## 2. 入力を入手して配置する
 
@@ -188,7 +243,7 @@ python -c 'import agama; print(agama.__file__)'
 - GSL 2.8、Python 3.12.11
 - NumPy 2.0.2、SciPy 1.18.1、Astropy 8.0.2、Matplotlib 3.10.6
 
-これらの数値計算パッケージのバージョンは [requirements-lock.txt](requirements-lock.txt) に固定してあります。
+これらの数値計算パッケージのバージョンは [requirements-lock.txt](requirements-lock.txt) に固定してあります。KD 誤差の3次元のインタラクティブな図には Plotly を使います。Plotly は `requirements.txt` でインストールされます。動作確認では Plotly 7.2.0 を使いました。
 
 ## 4. 入力を確認して Jupyter で実行する
 
@@ -212,7 +267,8 @@ python -m jupyterlab
 | ノートブック | 出力ファイル名(拡張子なし) |
 | --- | --- |
 | 観測 CO の KD マップ | `observed_co_kd_map_sofue2017` または `observed_co_kd_map_baba2025` |
-| 軸対称 KD の距離誤差 | `axisymmetric_kd_distance_errors` |
+| 軸対称 KD の距離誤差 | `axisymmetric_kd_distance_errors_lv/axisymmetric_kd_distance_errors` |
+| 経度–速度空間での軸対称 KD の誤差 | `axisymmetric_kd_distance_errors_lv/axisymmetric_kd_distance_errors_lv`(NPZ)と `axisymmetric_kd_distance_errors_lv/kd_errors_3d`(HTML) |
 | BIKD アンサンブルマップ | `bikd_model_ensemble_map` |
 | H I BIKD マップ、高さ範囲を広げた版(ノートブックの既定) | `hi_cut_sensitivity/wide_height/bikd_hi_map` |
 | H I BIKD マップ、基準の版 | `bikd_hi_map` |
@@ -394,6 +450,8 @@ NPZ の結果が保存されていれば、ノートブックは運動学的距�
 - **入力の一致:** 元の LAB ファイル、ポテンシャル、30個のスナップショットは、入力マニフェストと一致しました。
 - **比較のノートブック:** CO と H I の比較のノートブックは、2つの H I プリセットの両方で動きました。
 
+**経度–速度の KD 誤差のノートブック:** `run_reconstruction = True` にして、最初から最後まで実行しました。Fig. 5 の選択後のガス粒子 4,548,690 個のうち、$|b|<1^\circ$ で経度–速度の範囲に入るのは 3,259,029 個でした。ノートブック全体の実行は、ワーカー3つで4分19秒、最大常駐メモリは 1.7 GiB でした。得られた配列は、同梱の参照データと一致しました。README の点の問い合わせは、どれも合計1の確率を返しました。CO の BIKD の問い合わせ($\ell=12^\circ$、$v_{\rm LSR}=85$ km/s)は150モデルすべてを使い、ワーカー6つで20秒かかりました。
+
 **論文本文の設定:** `Omega = 37.5`、`t = 300 Myr`、棒の角度5つの1スナップショットについて、空のキャッシュから計算しました。$R=3.96\,\mathrm{kpc}$ での動径平均は 6.82 太陽質量/pc² で、同梱の再現用の設定では 7.55 でした。
 
 **計測した実行時間とメモリ:** 次の表は、Linux で Python 3.12 を使い、`OMP_NUM_THREADS=1` と `OPENBLAS_NUM_THREADS=1` にして CLI を実行したときの実測値です。
@@ -480,6 +538,15 @@ BIKD アンサンブル全体ではスナップショット30個を使い、ワ�
   - パネル (b):0.33 kpc と 0.10 kpc
   - パネル (c):4.02 と 1.02 パーセントポイント
 - **注意:** これらの推定値は、PDF のパネルの表示範囲で切られた値を使っています。
+
+**経度–速度空間での解析:** [経度–速度のノートブック](notebooks/axisymmetric_kd_distance_errors_lv.ipynb) は、同じスナップショット、ガスの選択条件、回転曲線、KD の推定を使います。これらのマップとヒストグラムは、Baba (2026a) には載っていない新しい解析です。
+- **銀河面のマップ:** 最初に、次の3つを銀河面で描きます。Baba (2026a) の図 2、第 2.3 節、図 4(c)、式 10 に従っています。
+  - 円運動の視線速度
+  - 符号付きの KD の感度 $(\partial V_{\rm LSR}^{\rm circ}/\partial d)^{-1}$
+  - 質量で重み付けした、円運動からずれた視線速度
+- **経度–速度のビン:** 次に、$|b|<1^\circ$ の粒子を、経度とシミュレーションの LSR 速度で $1^\circ\times5$ km/s のセルに分けます($-60.5^\circ\leq\ell<60.5^\circ$、$-350\leq v_{\rm LSR}<350$ km/s)。セルごとに、質量で重み付けした誤差の統計量と、真の距離のヒストグラムを保存します。
+- **解ごとの誤差:** 近い円運動の解を採用した場合、遠い解を採用した場合、円運動の解が1つしかない場合の誤差を、別の配列に保存します。
+- **同梱の参照データとの関係:** `mw_kd.distance_query kd` が読む [同梱の参照データ](reference_distributions/fig5_kd_lookup.npz) の配列は、動作確認の実行でノートブックが出力した NPZ の配列と同じです。スナップショットのパスは、スナップショットのルートからの相対パスで記録しています。
 
 ### BIKD アンサンブルマップ
 
