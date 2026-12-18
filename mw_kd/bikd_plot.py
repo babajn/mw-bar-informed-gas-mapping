@@ -31,7 +31,8 @@ def plot_reid2019_loci(ax):
         pitch = np.deg2rad(np.where(beta_deg <= beta_kink, pitch_before, pitch_after))
         radius = radius_kink * np.exp(-(beta - np.deg2rad(beta_kink)) * np.tan(pitch))
         # Zero azimuth points toward the Sun on the negative Y axis. Keep the
-        # tabulated Galactocentric radii, as in Fig. 9(a).
+        # tabulated radii (Reid et al. adopt R0 = 8.15 kpc) without rescaling
+        # to the map's R0, as in Fig. 9(a).
         ax.plot(-radius * np.sin(beta), -radius * np.cos(beta), color=color,
                 linewidth=1.6, label=name, zorder=6, path_effects=outline)
 

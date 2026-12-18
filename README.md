@@ -509,7 +509,9 @@ the saved BIKD arrays.
 The CO notebook overlays the six HMSFR maser-parallax spiral segments from
 [Reid et al. (2019), Table 2](https://doi.org/10.3847/1538-4357/ab4a11) used in
 Baba (2026b), Fig. 9(a). The curves use the tabulated radii and the azimuth
-ranges of the parallax data. Set `show_reid2019_loci = False` to hide them.
+ranges of the parallax data. As in Fig. 9(a), the radii keep the
+$R_0=8.15$ kpc scale of Reid et al. (2019) and are not rescaled to the
+map's $R_0=8.3$ kpc. Set `show_reid2019_loci = False` to hide them.
 To redraw the notebook figure from saved arrays at the command line, run
 `python -m mw_kd fig8c --plot-only --ns16 --reid2019-loci`.
 
