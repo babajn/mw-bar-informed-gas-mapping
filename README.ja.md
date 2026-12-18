@@ -262,7 +262,7 @@ python -m jupyterlab
    - **観測 CO のマップ:** 最初のコードセルで `rotation_curve = "sofue2017"`(論文の設定)または `"baba2025"` を選びます。
    - **BIKD アンサンブル:** 初回の実行では150モデルを計算します。
    - **メモリが少ないマシン:** シミュレーションを使うノートブックで `workers = 1` にしてください。
-4. 最後のセルで図が表示され、NPZ の配列が `data` 辞書に読み込まれます。PDF、PNG、NPZ、JSON は `outputs/` に保存されます。保存済みの結果を見るだけなら、`verify_inputs = False`、`run_reconstruction = False` にします。
+4. 結果を表示するセルでは、マップが表示され、主な NPZ の配列が `data` 辞書に読み込まれます。銀経–速度ノートブックでは、追加の NPZ の配列を `lv_data` 辞書に読み込みます。そのノートブックの最終セルでは、インタラクティブな3D図を表示し、単独で開ける `kd_errors_3d.html` を保存します。PDF、PNG、NPZ、JSON、HTML は `outputs/` に保存されます。保存済みの結果を見るだけなら、`verify_inputs = False`、`run_reconstruction = False` にします。
 
 | ノートブック | 出力ファイル名(拡張子なし) |
 | --- | --- |

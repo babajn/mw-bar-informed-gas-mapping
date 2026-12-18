@@ -298,9 +298,11 @@ notebook, follow these steps.
    `"baba2025"` in the first code cell. The first BIKD ensemble run computes
    150 models. On a memory-limited machine set `workers = 1` in the
    simulation notebooks.
-4. The last cell displays the figure and loads the NPZ arrays into the
-   `data` dictionary. The PDF, PNG, NPZ, and JSON files are saved under
-   `outputs/`. To view saved results, use
+4. The result cells display the maps and load the main NPZ arrays into `data`.
+   The longitude–velocity notebook also loads its additional NPZ into `lv_data`.
+   Its final cell displays the interactive 3D figure and saves a standalone
+   `kd_errors_3d.html`. The PDF, PNG, NPZ, JSON, and HTML outputs are saved
+   under `outputs/`. To view saved results, use
    `verify_inputs = False` and `run_reconstruction = False`.
 
 | Notebook | Output filename without extension |
