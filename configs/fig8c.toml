@@ -1,0 +1,35 @@
+# Baba (2026b), Fig. 8(c), archived notebook settings
+co_cube = "COGAL_all_mom.fits"
+barred_potential = "Baba25LightE19_GC20.ini"
+snapshot_directory = "out_runGK_B25LightE19GC20_smbh"
+pattern_speeds_kms_kpc = [32.5, 35.0, 37.5, 40.0, 42.5]
+bar_angles_deg = [15.0, 20.0, 25.0, 30.0, 35.0]
+snapshot_times_myr = [200, 220, 240, 260, 280, 300]
+reference_bar_angle_deg = 25.0
+r0_kpc = 8.3
+v0_kms = 229.5
+sigma_inst_kms = 2.0
+sigma_th_kms = 0.0
+# The archived likelihood uses the full SPH velocity variance.
+dispersion_variance_divisor = 1.0
+distance_min_kpc = 0.05
+distance_max_kpc = 30.0
+distance_step_kpc = 0.05
+prior_power = -0.5
+jacobian_power = 1.0
+jacobian_floor_kms_kpc = 2.0
+co_height_max_kpc = 0.15
+x_co_cm2_k_kms = 2.0e20
+# The archived plotting workflow includes helium in the mass calibration.
+helium_factor = 1.36
+temperature_max_k = 11000.0
+number_density_min_cm3 = 0.01
+height_max_kpc = 0.1
+velocity_neighbors = 64
+velocity_smoothing_kpc = 0.10
+fallback_sigma_kms = 15.0
+reachability_pad_kms = 10.0
+footprint_max_subsamples = 8
+map_max_kpc = 12.0
+map_points = 481
+profile_bins = 50

@@ -1,0 +1,16 @@
+# Baba (2026a), Fig. 5
+snapshot = "out_runGK_sg_B25LightE19GC20_smbh_hr/out/MilkyWayGasPA25FileID0251.dat"
+axisymmetric_potential = "Baba25LightE19_GC20_axis.ini"
+r0_kpc = 8.3
+# This dispersion was used in the checked comparison with the published panels.
+sigma_turb_kms = 1.0
+distance_min_kpc = 0.01
+distance_max_kpc = 40.0
+distance_points = 1000
+branch_width_sigma = 2.0
+temperature_max_k = 11000.0
+number_density_min_cm3 = 0.01
+height_max_kpc = 0.1
+map_max_kpc = 12.0
+map_bins = 300
+plot_max_kpc = 9.0

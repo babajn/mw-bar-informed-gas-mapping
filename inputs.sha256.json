@@ -1,0 +1,224 @@
+[
+  {
+    "role": "fig5_snapshot",
+    "path": "out_runGK_sg_B25LightE19GC20_smbh_hr/out/MilkyWayGasPA25FileID0251.dat",
+    "bytes": 1297299711,
+    "sha256": "123f64088300284adf7bc7f8964b65c13fd31c60460d1ce1e9a40a4e6c8ffda5"
+  },
+  {
+    "role": "fig5_potential",
+    "path": "Baba25LightE19_GC20_axis.ini",
+    "bytes": 34736,
+    "sha256": "ee28c51ff88d43005de29c3821e1ff2346011f3dc798676bf0bc8d5980b46cdd"
+  },
+  {
+    "role": "fig8c_co",
+    "path": "COGAL_all_mom.fits",
+    "bytes": 1366364160,
+    "sha256": "7aa8a57ba66ded268f2b8fe454d9ce4aba2e556556d976b2e6674d495b8ddbe2"
+  },
+  {
+    "role": "fig8c_potential",
+    "path": "Baba25LightE19_GC20.ini",
+    "bytes": 244242,
+    "sha256": "946e88955c845ceb3b1cbba310d5063ea0c25760031582601490f4c300d8bfb0"
+  },
+  {
+    "role": "fig8c_snapshot",
+    "path": "out_runGK_B25LightE19GC20_smbh_Wp32.5/out/MilkyWayGasPA25FileID0201.dat",
+    "bytes": 439623441,
+    "sha256": "311ac1c10f7e32e273d62f7501e9322a2cc74f8af97271d36c3ffddeed5ef376"
+  },
+  {
+    "role": "fig8c_snapshot",
+    "path": "out_runGK_B25LightE19GC20_smbh_Wp32.5/out/MilkyWayGasPA25FileID0221.dat",
+    "bytes": 436772002,
+    "sha256": "87aef74180ae1b67331b4d470d525d08a296a7f96f4ed90bccef307966e5c2e3"
+  },
+  {
+    "role": "fig8c_snapshot",
+    "path": "out_runGK_B25LightE19GC20_smbh_Wp32.5/out/MilkyWayGasPA25FileID0241.dat",
+    "bytes": 434888089,
+    "sha256": "3bd6a2d80a8113c94dd6d633bab98bea6dd2f5a15f347990407f9bf2b03752e7"
+  },
+  {
+    "role": "fig8c_snapshot",
+    "path": "out_runGK_B25LightE19GC20_smbh_Wp32.5/out/MilkyWayGasPA25FileID0261.dat",
+    "bytes": 433812629,
+    "sha256": "c93900d5105888ea422834e89160e0fc011ba9f5d2fdf644de95427b655c15cc"
+  },
+  {
+    "role": "fig8c_snapshot",
+    "path": "out_runGK_B25LightE19GC20_smbh_Wp32.5/out/MilkyWayGasPA25FileID0281.dat",
+    "bytes": 433050954,
+    "sha256": "640cadde36cc453ebc02f1991f5da87f52037bf59d54dfb9b557a258c88d1ca0"
+  },
+  {
+    "role": "fig8c_snapshot",
+    "path": "out_runGK_B25LightE19GC20_smbh_Wp32.5/out/MilkyWayGasPA25FileID0301.dat",
+    "bytes": 432357013,
+    "sha256": "2f6054330a206c8ed8153d975ca28421290a9060ab9557321e334799481f1358"
+  },
+  {
+    "role": "fig8c_snapshot",
+    "path": "out_runGK_B25LightE19GC20_smbh_Wp35.0/out/MilkyWayGasPA25FileID0201.dat",
+    "bytes": 441793327,
+    "sha256": "4da31282804a8d6ac1baa3a2882678f728610bdbdf9065b8b41b30af20b675b8"
+  },
+  {
+    "role": "fig8c_snapshot",
+    "path": "out_runGK_B25LightE19GC20_smbh_Wp35.0/out/MilkyWayGasPA25FileID0221.dat",
+    "bytes": 439962356,
+    "sha256": "14c3e269de12781e729a998edcecf13d1740724c69833e9f3637a1904740ecc8"
+  },
+  {
+    "role": "fig8c_snapshot",
+    "path": "out_runGK_B25LightE19GC20_smbh_Wp35.0/out/MilkyWayGasPA25FileID0241.dat",
+    "bytes": 438542052,
+    "sha256": "a6355b36e2414ab5e1c73c502c5fcf68fe816cb886565498671baf7978717e6f"
+  },
+  {
+    "role": "fig8c_snapshot",
+    "path": "out_runGK_B25LightE19GC20_smbh_Wp35.0/out/MilkyWayGasPA25FileID0261.dat",
+    "bytes": 437437544,
+    "sha256": "c4351a8825fc1c72570fe824675544714bba53564780b7d1999408504df0c096"
+  },
+  {
+    "role": "fig8c_snapshot",
+    "path": "out_runGK_B25LightE19GC20_smbh_Wp35.0/out/MilkyWayGasPA25FileID0281.dat",
+    "bytes": 436187357,
+    "sha256": "170fbff09c4be0387b8381c214deb7254882f72e77fab24535b67be498eb4380"
+  },
+  {
+    "role": "fig8c_snapshot",
+    "path": "out_runGK_B25LightE19GC20_smbh_Wp35.0/out/MilkyWayGasPA25FileID0301.dat",
+    "bytes": 435224672,
+    "sha256": "d1ac000e3e15613338e76ea64836fdbc2304a8b62c7383cac0605b1a134165c0"
+  },
+  {
+    "role": "fig8c_snapshot",
+    "path": "out_runGK_B25LightE19GC20_smbh/out/MilkyWayGasPA25FileID0201.dat",
+    "bytes": 443787880,
+    "sha256": "69283248d355f0f5429ab46dc7c10840acb6df4baa53a38107bea06ca3f100b3"
+  },
+  {
+    "role": "fig8c_snapshot",
+    "path": "out_runGK_B25LightE19GC20_smbh/out/MilkyWayGasPA25FileID0221.dat",
+    "bytes": 442181648,
+    "sha256": "9298b504bdd05ffd0e929062c62176fd05617c9f104c605ed2acef9ccfef1a7c"
+  },
+  {
+    "role": "fig8c_snapshot",
+    "path": "out_runGK_B25LightE19GC20_smbh/out/MilkyWayGasPA25FileID0241.dat",
+    "bytes": 441182839,
+    "sha256": "aaa1dcf7ee938afd20f91adacbe3350f888fb8c4b897fa83bc51677dfa5837bd"
+  },
+  {
+    "role": "fig8c_snapshot",
+    "path": "out_runGK_B25LightE19GC20_smbh/out/MilkyWayGasPA25FileID0261.dat",
+    "bytes": 440300379,
+    "sha256": "b6784415bf1929ae83fd4e632626d0c8fee67c22b5cc4e26e4f76b7e9d587411"
+  },
+  {
+    "role": "fig8c_snapshot",
+    "path": "out_runGK_B25LightE19GC20_smbh/out/MilkyWayGasPA25FileID0281.dat",
+    "bytes": 439590423,
+    "sha256": "0445b2925219ae24b99b18b22c1b54622323720acc105a98c54b5f443d16ed63"
+  },
+  {
+    "role": "fig8c_snapshot",
+    "path": "out_runGK_B25LightE19GC20_smbh/out/MilkyWayGasPA25FileID0301.dat",
+    "bytes": 438943403,
+    "sha256": "6082891a574907377910f605e272aac7da1b439f6a887a6226b4941bb870f20d"
+  },
+  {
+    "role": "fig8c_snapshot",
+    "path": "out_runGK_B25LightE19GC20_smbh_Wp40.0/out/MilkyWayGasPA25FileID0201.dat",
+    "bytes": 445113571,
+    "sha256": "32d3834afc3851ec2b61faa34812ea3c941f055fdeeb4d7a219dc217102103bc"
+  },
+  {
+    "role": "fig8c_snapshot",
+    "path": "out_runGK_B25LightE19GC20_smbh_Wp40.0/out/MilkyWayGasPA25FileID0221.dat",
+    "bytes": 443822541,
+    "sha256": "a6e61c93fa72be611cd882562b2db980afa8262406a5cb8abf0d516032d9bea5"
+  },
+  {
+    "role": "fig8c_snapshot",
+    "path": "out_runGK_B25LightE19GC20_smbh_Wp40.0/out/MilkyWayGasPA25FileID0241.dat",
+    "bytes": 442835967,
+    "sha256": "24eaacde9f3ad5a83a3f4e35d5c00d07918e6a8a723724ca9043f3d78cb779da"
+  },
+  {
+    "role": "fig8c_snapshot",
+    "path": "out_runGK_B25LightE19GC20_smbh_Wp40.0/out/MilkyWayGasPA25FileID0261.dat",
+    "bytes": 442038080,
+    "sha256": "98191e36c2ec30d64787e923619648d7897e9e663097fca84f3074c1a5df073f"
+  },
+  {
+    "role": "fig8c_snapshot",
+    "path": "out_runGK_B25LightE19GC20_smbh_Wp40.0/out/MilkyWayGasPA25FileID0281.dat",
+    "bytes": 441400690,
+    "sha256": "a291d382fcd6002a2dfe262be85e8b0e88e0ce07bcf5435807934c06fecf5554"
+  },
+  {
+    "role": "fig8c_snapshot",
+    "path": "out_runGK_B25LightE19GC20_smbh_Wp40.0/out/MilkyWayGasPA25FileID0301.dat",
+    "bytes": 440844358,
+    "sha256": "3859b3f3f5d51568b4261ead8046b2edb7d4e56211500cf3198a4f2cdb268ca6"
+  },
+  {
+    "role": "fig8c_snapshot",
+    "path": "out_runGK_B25LightE19GC20_smbh_Wp42.5/out/MilkyWayGasPA25FileID0201.dat",
+    "bytes": 446101380,
+    "sha256": "fe096008b739d0be2ed1ecdb4693b8ceb23f7cd552b23dcbb26273c24c66b8b0"
+  },
+  {
+    "role": "fig8c_snapshot",
+    "path": "out_runGK_B25LightE19GC20_smbh_Wp42.5/out/MilkyWayGasPA25FileID0221.dat",
+    "bytes": 444998443,
+    "sha256": "ee933bbf9c2f12cbe3c7e699c7792fc99b0f3612099c26acc3325eebcae8e68d"
+  },
+  {
+    "role": "fig8c_snapshot",
+    "path": "out_runGK_B25LightE19GC20_smbh_Wp42.5/out/MilkyWayGasPA25FileID0241.dat",
+    "bytes": 444313929,
+    "sha256": "cbcaea266b9322872a8ade80ebec49fd0cfcedbbb43a65277a14800918df4949"
+  },
+  {
+    "role": "fig8c_snapshot",
+    "path": "out_runGK_B25LightE19GC20_smbh_Wp42.5/out/MilkyWayGasPA25FileID0261.dat",
+    "bytes": 443849829,
+    "sha256": "98b302cb0f3f5ad845381449bebce16aa9cd20bf226f4f7b2f27e54030b3f8e9"
+  },
+  {
+    "role": "fig8c_snapshot",
+    "path": "out_runGK_B25LightE19GC20_smbh_Wp42.5/out/MilkyWayGasPA25FileID0281.dat",
+    "bytes": 443426938,
+    "sha256": "04c3702ebf5648eb8585504c1f2c65a505ae2fb827c9364d68987db18ce2874e"
+  },
+  {
+    "role": "fig8c_snapshot",
+    "path": "out_runGK_B25LightE19GC20_smbh_Wp42.5/out/MilkyWayGasPA25FileID0301.dat",
+    "bytes": 443003233,
+    "sha256": "1f50aa1c972e1f3c82298e9a6c7709358e496ee61ee6ac7a6760c19c721421c6"
+  },
+  {
+    "role": "fig1_rotation_curve",
+    "path": "Sofue2017.dat",
+    "bytes": 3425,
+    "sha256": "ed97d5623624f56d21e2e8d6e83fe185b71730aa66d4bea391c9ba6c084b3d53"
+  },
+  {
+    "role": "fig1_rotation_curve",
+    "path": "mw_circular_speed_JB.dat",
+    "bytes": 5516,
+    "sha256": "283f6f8fae0be2433dcaf7e92ad5bad8e8bb4b34a356d8b4f2ffa60e4a149e16"
+  },
+  {
+    "role": "bikd_hi_raw_cube",
+    "path": "lab2.fit",
+    "bytes": 231661440,
+    "sha256": "d048db0ed9f794f5b3b37233642c0546cd2ed79ed8f55f1638121d980b966344"
+  }
+]

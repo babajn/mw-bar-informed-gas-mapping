@@ -1,0 +1,14 @@
+__pycache__/
+.ipynb_checkpoints/
+*.py[cod]
+.venv/
+outputs/
+.cache/
+data/
+*.fits
+*.fit
+*.dat
+!rotation_curves/Sofue2017.dat
+!rotation_curves/mw_circular_speed_JB.dat
+*.npy
+*.npz

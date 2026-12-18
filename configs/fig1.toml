@@ -1,0 +1,26 @@
+# Baba (2026a), Fig. 1(b,c) and Appendix.
+rotation_curve = "sofue2017"
+r0_kpc = 8.3
+v0_kms = 229.5
+sofue_native_r0_kpc = 8.0
+sofue_native_v0_kms = 238.0
+distance_min_kpc = 0.01
+distance_max_kpc = 40.0
+distance_points = 200
+radius_floor_kpc = 0.001
+sigma_eff_kms = 7.0
+forbidden_sigma = 3.0
+latitude_limit_deg = 5.0
+vertical_half_width_kpc = 0.06
+vertical_centroid_kpc = 0.0
+min_branch_separation_kpc = 0.8
+min_fit_latitude_samples = 5
+x_co_cm2_k_kms = 2.0e20
+helium_factor = 1.36
+map_max_kpc = 12.0
+map_bins = 300
+zoom_max_kpc = 6.0
+first_smoothing_pixels = 1.0
+bar_angle_deg = 25.0
+barred_potential = "Baba25LightE19_GC20.ini"
+display_smoothing_pixels = 1.5

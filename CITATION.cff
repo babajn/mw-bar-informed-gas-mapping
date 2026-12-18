@@ -1,0 +1,60 @@
+cff-version: 1.2.0
+message: Cite the paper corresponding to the figure or method you use.
+title: Milky Way kinematic-distance figure reproduction
+type: software
+license: MIT
+version: 1.0.0
+repository-code: https://github.com/babajn/mw-bar-informed-gas-mapping
+# date-released: <<要決定: YYYY-MM-DD（リリース日に記入）>>
+authors:
+  - family-names: Baba
+    given-names: Junichi
+    orcid: https://orcid.org/0000-0002-2154-8740
+references:
+  - type: article
+    title: Kinematic-distance biases in the inner Milky Way from a stellar dynamically constrained bar
+    authors:
+      - family-names: Baba
+        given-names: Junichi
+    journal: Publications of the Astronomical Society of Japan
+    year: 2026
+    volume: '78'
+    issue: '3'
+    start: '825'
+    end: '835'
+    doi: 10.1093/pasj/psag021
+  - type: article
+    title: Bar-informed kinematic-distance mapping of molecular gas in the inner Milky Way
+    authors:
+      - family-names: Baba
+        given-names: Junichi
+    journal: Publications of the Astronomical Society of Japan
+    year: 2026
+    volume: '78'
+    issue: '3'
+    start: '1093'
+    end: '1106'
+    doi: 10.1093/pasj/psag045
+  - type: article
+    title: "The Leiden/Argentine/Bonn (LAB) Survey of Galactic HI: Final data release of the combined LDS and IAR surveys with improved stray-radiation corrections"
+    authors:
+      - family-names: Kalberla
+        given-names: P. M. W.
+      - family-names: Burton
+        given-names: W. B.
+      - family-names: Hartmann
+        given-names: Dap
+      - family-names: Arnal
+        given-names: E. M.
+      - family-names: Bajaja
+        given-names: E.
+      - family-names: Morras
+        given-names: R.
+      - family-names: Pöppel
+        given-names: W. G. L.
+    journal: Astronomy & Astrophysics
+    year: 2005
+    volume: '440'
+    start: '775'
+    end: '782'
+    doi: 10.1051/0004-6361:20041864
