@@ -753,6 +753,7 @@ unavailable for a direct comparison with the final published result.
 | GC20 potential files and ASURA snapshot archives | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cite Baba (2025) and the paper that uses the data. See [Baba (2025)](https://doi.org/10.3847/1538-4357/adf2a3) for the potential and the corresponding papers below for the reconstruction. |
 | `rotation_curves/mw_circular_speed_JB.dat` | Circular-speed table generated from the [Baba (2025) potential](https://doi.org/10.3847/1538-4357/adf2a3). It is distributed under CC BY 4.0. |
 | `rotation_curves/Sofue2017.dat` | Third-party tabulation from [Sofue (2017, PASJ, 69, R1)](https://www.ioa.s.u-tokyo.ac.jp/~sofue/htdocs/2017paReview/), redistributed unchanged for reproducibility. Cite Sofue (2017) when using it. |
+| `reference_distributions/fig5_kd_lookup.npz` | KD error lookup derived from the Baba (2026a) Fig. 5 simulation snapshot. CC BY 4.0. Cite Baba (2025) and Baba (2026a). See [its description](reference_distributions/README.md). |
 | `reference_profiles/nakanishi_sofue_2016.csv` | Values digitized from the radial-profile figure of [Nakanishi & Sofue (2016, PASJ, 68, 5)](https://doi.org/10.1093/pasj/psv108) for comparison plots. They are approximate readings, not the published tabulation. Cite Nakanishi & Sofue (2016) when using them. |
 | Dame et al. CO FITS cube | Obtain it from the [source survey](https://lweb.cfa.harvard.edu/rtdc/CO/CompositeSurveys/). The repository and simulation archives exclude the observation. |
 

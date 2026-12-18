@@ -579,6 +579,7 @@ BIKD アンサンブル全体ではスナップショット30個を使い、ワ�
 | GC20 ポテンシャルのファイルと ASURA スナップショットのアーカイブ | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。Baba (2025) と、データを使った論文を引用してください。ポテンシャルについては [Baba (2025)](https://doi.org/10.3847/1538-4357/adf2a3) を、再構成については下の対応する論文を参照してください。 |
 | `rotation_curves/mw_circular_speed_JB.dat` | [Baba (2025) のポテンシャル](https://doi.org/10.3847/1538-4357/adf2a3) から作った回転速度の表です。CC BY 4.0 で配布します。 |
 | `rotation_curves/Sofue2017.dat` | [Sofue (2017, PASJ, 69, R1)](https://www.ioa.s.u-tokyo.ac.jp/~sofue/htdocs/2017paReview/) による第三者の表で、再現性のために変更せずに再配布しています。使う場合は Sofue (2017) を引用してください。 |
+| `reference_distributions/fig5_kd_lookup.npz` | Baba (2026a) の図5で使ったシミュレーションのスナップショットから作った KD 誤差の参照データです。CC BY 4.0 で配布します。使う場合は Baba (2025) と Baba (2026a) を引用してください。[データの説明](reference_distributions/README.md)を参照してください。 |
 | `reference_profiles/nakanishi_sofue_2016.csv` | 比較の図のために、[Nakanishi & Sofue (2016, PASJ, 68, 5)](https://doi.org/10.1093/pasj/psv108) の動径分布の図から読み取った値です。おおよその読み取り値で、論文の表の値ではありません。使う場合は Nakanishi & Sofue (2016) を引用してください。 |
 | Dame らの CO の FITS キューブ | [元のサーベイ](https://lweb.cfa.harvard.edu/rtdc/CO/CompositeSurveys/) から入手してください。リポジトリとシミュレーションのアーカイブには、観測データは含まれていません。 |
 
